@@ -442,7 +442,8 @@ function cLog(str)
     LogToConsole("`0[ `cAsh `0] `0"..str)
 end
 
-function Ash(china)
+function Omori
+    (china)
     SendVariantList({[0] = "OnTextOverlay", [1] = china })
 end
 
@@ -753,7 +754,8 @@ add_smalltext|`b/start `b- `9Start `eSB|
 add_smalltext|`b/stop `b- `9Stop `eSB|
 add_spacer|small|
 add_smalltext|`b/ads `b- `9Add World Name after Your ID|
-add_smalltext|`bExample `0: `c@Ash`c[`0BTK`c]|
+add_smalltext|`bExample `0: `c@Omori
+`c[`0BTK`c]|
 add_smalltext|`b/solo `b- `9Hide/Unhide People|
 add_smalltext|`b/safe `b- `9Stay in World|
 add_spacer|small|
@@ -1920,7 +1922,8 @@ add_quick_exit||
     if var[0]:find("OnConsoleMessage") and var[1]:find("`oCollected") and var[1]:find("`w(%d+) World Lock") and not (var[1]:find("<") or var[1]:find("CP:_PL:0_OID:_CT:%[W%]_") or var[1]:find("%[MSG%]")) then
         jumlah = var[1]:match("(%d+) World Lock")
         cLog("`9Collected `4"..jumlah.."`9 World Lock`4!")
-        Ash("`9Collected `4"..jumlah.."`9 World Lock`4!")
+        Omori
+        ("`9Collected `4"..jumlah.."`9 World Lock`4!")
         say("`9Collected `4"..jumlah.."`9 World Lock`4!")
         table.insert(collectlog, "`0[`#" .. os.date("%X") .. "`0] `9You picked up `4"..jumlah.."`9 World Lock `9in `2" .. GetWorld().name)
         return true
@@ -1929,7 +1932,8 @@ add_quick_exit||
     if var[0]:find("OnConsoleMessage") and var[1]:find("`oCollected") and var[1]:find("`w(%d+) Diamond Lock") and not (var[1]:find("<") or var[1]:find("CP:_PL:0_OID:_CT:%[W%]_") or var[1]:find("%[MSG%]")) then
         jumlah = var[1]:match("(%d+) Diamond Lock")
         cLog("`9Collected `4"..jumlah.."`c Diamond Lock`4!")
-        Ash("`9Collected `4"..jumlah.."`c Diamond Lock`4!")
+        Omori
+        ("`9Collected `4"..jumlah.."`c Diamond Lock`4!")
         say("`9Collected `4"..jumlah.."`c Diamond Lock`4!")
         table.insert(collectlog, "`0[`#" .. os.date("%X") .. "`0] `9You picked up `4"..jumlah.."`c Diamond Lock `9in `2" .. GetWorld().name)
         return true
@@ -1938,7 +1942,8 @@ add_quick_exit||
     if var[0]:find("OnConsoleMessage") and var[1]:find("`oCollected") and var[1]:find("`w(%d+) Blue Gem Lock") and not (var[1]:find("<") or var[1]:find("CP:_PL:0_OID:_CT:%[W%]_") or var[1]:find("%[MSG%]")) then
         jumlah = var[1]:match("(%d+) Blue Gem Lock")
         cLog("`9Collected `4"..jumlah.."`e Blue Gem Lock`4!")
-        Ash("`9Collected `4"..jumlah.."`e Blue Gem Lock`4!")
+        Omori
+        ("`9Collected `4"..jumlah.."`e Blue Gem Lock`4!")
         say("`9Collected `4"..jumlah.."`e Blue Gem Lock`4!")
         table.insert(collectlog, "`0[`#" .. os.date("%X") .. "`0] `9You picked up `4"..jumlah.."`e Blue Gem Lock `9in `2" .. GetWorld().name)
         return true
@@ -1947,7 +1952,8 @@ add_quick_exit||
     if var[0]:find("OnConsoleMessage") and var[1]:find("`oCollected") and var[1]:find("`w(%d+) Black Gem Lock") and not (var[1]:find("<") or var[1]:find("CP:_PL:0_OID:_CT:%[W%]_") or var[1]:find("%[MSG%]")) then
         jumlah = var[1]:match("(%d+) Black Gem Lock")
         cLog("`9Collected `4"..jumlah.."`b Black Gem Lock`4!")
-        Ash("`9Collected `4"..jumlah.."`b Black Gem Lock`4!")
+        Omori
+        ("`9Collected `4"..jumlah.."`b Black Gem Lock`4!")
         say("`9Collected `4"..jumlah.."`b Black Gem Lock`4!")
         table.insert(collectlog, "`0[`#" .. os.date("%X") .. "`0] `9You picked up `4"..jumlah.."`b Black Gem Lock `9in `2" .. GetWorld().name)
         return true
@@ -1987,7 +1993,8 @@ add_quick_exit||
                     if textsign then
                         local text = CHINA:sub(right + 1, textsign - 1)
                         cLog("`2Success `0Set TEXT SB : ".. text)
-                        Ash("`2Success `0Set TEXT SB : ".. text)
+                        Omori
+                        ("`2Success `0Set TEXT SB : ".. text)
                         TEXT_SB = text
                         return true
                     end
@@ -2056,7 +2063,8 @@ local function VarlistHandler(varlist)
         for _,BlacklistUID in pairs(FileRead("BlacklisteduserIDS.txt")) do
             if UserID == BlacklistUID then
                 SendPacket(2, "action|dialog_return\ndialog_name|popup\nnetID|"..varlist[1]:match("netID|(%d+)").."|\nbuttonClicked|world_ban")
-                Ash("`4Blacklisted User tried to enter the world. Name: "..varlist[1]:match("name|(%g+)"))
+                Omori
+                ("`4Blacklisted User tried to enter the world. Name: "..varlist[1]:match("name|(%g+)"))
                 break
             end
         end
@@ -2473,7 +2481,8 @@ local function VarlistHandler(varlist)
                                 table.insert(fakelog, "`4"..Configs.Name.." `b"..Configs.TyperUserID.." `9typed `0"..Configs.TyperText.." `9in `2"..GetWorld().name)
                                 SendWebhook(WEBHOOK_TYPER, string.format([[{"username": "]] .. usernamewebhok1 .. [[", "avatar_url": "]] .. avatarURL .. [[", "content": "Typer Detected ||<@]]..USER_TO_PING_TYPER..[[>||", "embeds": [{"description": "Typer detected in **]] .. GetWorld().name .. [[** Name : **]] .. Configs.Name .. [[** UserID : **]] .. Configs.TyperUserID .. [[**.\n\nText: ]] .. Configs.TyperText .. [[","footer": { "text": "]] .. os.date("%Y-%m-%d at %I:%M %p") .. [[" },"thumbnail": { "url": "" }}]}]]))
                             cLog(Configs.Name .. " `4just tried to type Wheel Text! check Wheel Logs")
-                            Ash(Configs.Name .. " `4just tried to type Wheel Text! check Wheel Logs")
+                            Omori
+                            (Configs.Name .. " `4just tried to type Wheel Text! check Wheel Logs")
                             say("`9Trying to type? `b"..Configs.Name.."`4Bye!!")
 					end
 				end
@@ -2628,13 +2637,15 @@ end
                 total = cal1 / cal2
             end
             say("`9Calculated `0: `4"..cal1.." `0"..pointss.." `4"..cal2.." `9Result is `2"..total)
-            Ash("`9Calculated `0: `4"..cal1.." `0"..pointss.." `4"..cal2.." `9Result is `2"..total)
+            Omori
+            ("`9Calculated `0: `4"..cal1.." `0"..pointss.." `4"..cal2.." `9Result is `2"..total)
             cLog("`9Calculated `0: `4"..cal1.." `0"..pointss.." `4"..cal2.." `9Result is `2"..total)
             table.insert(calclog, "`0[`#"..os.date("%I:%M%p").."`0] `9Calculated `0: `4"..cal1.." `0"..pointss.." `4"..cal2.." `9Result is `2"..total)
             return true
         else
             cLog("`9Please Put A Number`4!")
-            Ash("`9Please Put A Number`4!")
+            Omori
+            ("`9Please Put A Number`4!")
         end
     elseif str:find("buttonClicked|add") then
         if tonumber(str:match("num1|([-%d%.]+)")) and tonumber(str:match("num2|([-%d%.]+)")) then
@@ -2642,13 +2653,15 @@ end
             cal1, cal2 = tonumber(str:match("num1|([-%d%.]+)")), tonumber(str:match("num2|([-%d%.]+)"))
             total = cal1 + cal2
             say("`9Calculated `0: `4"..cal1.." `0+ `4"..cal2.." `9Result is `2"..total)
-            Ash("`9Calculated `0: `4"..cal1.." `0+ `4"..cal2.." `9Result is `2"..total)
+            Omori
+            ("`9Calculated `0: `4"..cal1.." `0+ `4"..cal2.." `9Result is `2"..total)
             cLog("`9Calculated `0: `4"..cal1.." `0+ `4"..cal2.." `9Result is `2"..total)
             table.insert(calclog, "`0[`#"..os.date("%I:%M%p").."`0] `9Calculated `0: `4"..cal1.." `0+ `4"..cal2.." `9Result is `2"..total)
             return true
         else
             cLog("`9Please Put A Number`4!")
-            Ash("`9Please Put A Number`4!")
+            Omori
+            ("`9Please Put A Number`4!")
         end
     elseif str:find("buttonClicked|substract") then
         if tonumber(str:match("num1|([-%d%.]+)")) and tonumber(str:match("num2|([-%d%.]+)")) then
@@ -2656,13 +2669,15 @@ end
             cal1, cal2 = tonumber(str:match("num1|([-%d%.]+)")), tonumber(str:match("num2|([-%d%.]+)"))
             total = cal1 - cal2
             say("`9Calculated `0: `4"..cal1.." `0- `4"..cal2.." `9Result is `2"..total)
-            Ash("`9Calculated `0: `4"..cal1.." `0- `4"..cal2.." `9Result is `2"..total)
+            Omori
+            ("`9Calculated `0: `4"..cal1.." `0- `4"..cal2.." `9Result is `2"..total)
             cLog("`9Calculated `0: `4"..cal1.." `0- `4"..cal2.." `9Result is `2"..total)
             table.insert(calclog, "`0[`#"..os.date("%I:%M%p").."`0] `9Calculated `0: `4"..cal1.." `0- `4"..cal2.." `9Result is `2"..total)
             return true
         else
             cLog("`9Please Put A Number`4!")
-            Ash("`9Please Put A Number`4!")
+            Omori
+            ("`9Please Put A Number`4!")
         end
     elseif str:find("buttonClicked|multiply") then
         if tonumber(str:match("num1|([-%d%.]+)")) and tonumber(str:match("num2|([-%d%.]+)")) then
@@ -2670,13 +2685,15 @@ end
             cal1, cal2 = tonumber(str:match("num1|([-%d%.]+)")), tonumber(str:match("num2|([-%d%.]+)"))
             total = cal1 * cal2
             say("`9Calculated `0: `4"..cal1.." `0* `4"..cal2.." `9Result is `2"..total)
-            Ash("`9Calculated `0: `4"..cal1.." `0* `4"..cal2.." `9Result is `2"..total)
+            Omori
+            ("`9Calculated `0: `4"..cal1.." `0* `4"..cal2.." `9Result is `2"..total)
             cLog("`9Calculated `0: `4"..cal1.." `0* `4"..cal2.." `9Result is `2"..total)
             table.insert(calclog, "`0[`#"..os.date("%I:%M%p").."`0] `9Calculated `0: `4"..cal1.." `0* `4"..cal2.." `9Result is `2"..total)
             return true
         else
             cLog("`9Please Put A Number`4!")
-            Ash("`9Please Put A Number`4!")
+            Omori
+            ("`9Please Put A Number`4!")
         end
     elseif str:find("buttonClicked|divide") then
         if tonumber(str:match("num1|([-%d%.]+)")) and tonumber(str:match("num2|([-%d%.]+)")) then
@@ -2684,13 +2701,15 @@ end
             cal1, cal2 = tonumber(str:match("num1|([-%d%.]+)")), tonumber(str:match("num2|([-%d%.]+)"))
             total = cal1 / cal2
             say("`9Calculated `0: `4"..cal1.." `0/ `4"..cal2.." `9Result is `2"..total)
-            Ash("`9Calculated `0: `4"..cal1.." `0/ `4"..cal2.." `9Result is `2"..total)
+            Omori
+            ("`9Calculated `0: `4"..cal1.." `0/ `4"..cal2.." `9Result is `2"..total)
             cLog("`9Calculated `0: `4"..cal1.." `0/ `4"..cal2.." `9Result is `2"..total)
             table.insert(calclog, "`0[`#"..os.date("%I:%M%p").."`0] `9Calculated `0: `4"..cal1.." `0/ `4"..cal2.." `9Result is `2"..total)
             return true
         else
             cLog("`9Please Put A Number`4!")
-            Ash("`9Please Put A Number`4!")
+            Omori
+            ("`9Please Put A Number`4!")
         end
     elseif cmd == ("/online") then
         param = str:match("/online (%S+)")
@@ -2713,31 +2732,37 @@ end
         if not antipickup then
             antipickup = true
             cLog("`4Anti Pick Up `9is now `2Enabled`0.")
-            Ash("`4Anti Pick Up `9is now `2Enabled`0.")
+            Omori
+            ("`4Anti Pick Up `9is now `2Enabled`0.")
         else
             antipickup = false
             cLog("`4Anti Pick Up `9is now `4Disabled`0.")
-            Ash("`4Anti Pick Up `9is now `4Disabled`0.")
+            Omori
+            ("`4Anti Pick Up `9is now `4Disabled`0.")
         end
     elseif cmd == ("/hotkey") then
         if not autoeatchamp then
             autoeatchamp = true
             cLog("`9Hotkey Button `9is now `2Enabled`0.")
-            Ash("`9Hotkey Button `9is now `2Enabled`0.")
+            Omori
+            ("`9Hotkey Button `9is now `2Enabled`0.")
         else
             autoeatchamp = false
             cLog("`9Hotkey Button `9is now `4Disabled`0.")
-            Ash("`9Hotkey Button `9is now `4Disabled`0.")
+            Omori
+            ("`9Hotkey Button `9is now `4Disabled`0.")
         end
     elseif cmd == ("/automd") then
         if not automodage then
             automodage = true
             cLog("`9Auto `2Modage `9is now `2Enabled`0.")
-            Ash("`9Auto `2Modage `9is now `2Enabled`0.")
+            Omori
+            ("`9Auto `2Modage `9is now `2Enabled`0.")
         else
             automodage = false
             cLog("`9Auto `2Modage `9is now `4Disabled`0.")
-            Ash("`9Auto `2Modage `9is now `4Disabled`0.")
+            Omori
+            ("`9Auto `2Modage `9is now `4Disabled`0.")
         end
     elseif cmd == ("/relog") then
         local var = {}
@@ -2791,14 +2816,16 @@ end
                 say("`bAuto Recycle `9is now `2Enabled")
             end
             cLog("`bAuto Recycle `9is now `2Enabled`0, `4BE CAREFUL THIS IS A DANGEROUS CMD!")
-            Ash("`bAuto Recycle `9is now `2Enabled`0, `4BE CAREFUL THIS IS A DANGEROUS CMD!")
+            Omori
+            ("`bAuto Recycle `9is now `2Enabled`0, `4BE CAREFUL THIS IS A DANGEROUS CMD!")
         else
             autorecycle = false
             if showcmd then
                 say("`bAuto Recycle `9is now `4Disabled")
             end
             cLog("`bAuto Recycle `9is now `4Disabled")
-            Ash("`bAuto Recycle `9is now `4Disabled")
+            Omori
+            ("`bAuto Recycle `9is now `4Disabled")
         end
     elseif cmd == "/quickstorage" then
         if not quickstorage then
@@ -2807,14 +2834,16 @@ end
                 say("`bQuick `wStorage `9is now `2Enabled")
             end
             cLog("`bQuick `wStorage `9is now `2Enabled`0.")
-            Ash("`bQuick `wStorage `9is now `2Enabled`0.")
+            Omori
+            ("`bQuick `wStorage `9is now `2Enabled`0.")
         else
             quickstorage = false
             if showcmd then
                 say("`bQuick `wStorage `9is now `4Disabled")
             end
             cLog("`bQuick `wStorage `9is now `4Disabled")
-            Ash("`bQuick `wStorage `9is now `4Disabled")
+            Omori
+            ("`bQuick `wStorage `9is now `4Disabled")
         end
     elseif cmd == ("/update") or str:find("buttonClicked|socialupdate") then
         updatebar()
@@ -2967,15 +2996,18 @@ add_quick_exit||
                     SendPacket(2, "action|dialog_return\ndialog_name|donate_item|\nx|"..boxx.."|\ny|"..boxy.."|\nitem|7188|\ndoncount|"..count.."|\noptNote|")
                 else
                     cLog("`4You dont have the Amount of `eBlue Gem Lock`4!")
-                    Ash("`4You dont have the Amount of `eBlue Gem Lock`4!")
+                    Omori
+                    ("`4You dont have the Amount of `eBlue Gem Lock`4!")
                 end 
             else
                 cLog("`4You must specify the Amount")
-                Ash("`4You must specify the Amount")
+                Omori
+                ("`4You must specify the Amount")
             end
         else
             cLog("`4Turn `2ON `e/dmode first")
-            Ash("`4You must specify the Amount")
+            Omori
+            ("`4You must specify the Amount")
         end
         return true
     elseif str:find("/pd (%d+)") then
@@ -2986,11 +3018,13 @@ add_quick_exit||
                     SendPacket(2, "action|dialog_return\ndialog_name|donate_item|\nx|"..boxx.."|\ny|"..boxy.."|\nitem|1796|\ndoncount|"..count.."|\noptNote|")
                 else
                     cLog("`4You dont have the Amount of `cDiamond Locks`4!")
-                    Ash("`4You dont have the Amount of `cDiamond Locks`4!")
+                    Omori
+                    ("`4You dont have the Amount of `cDiamond Locks`4!")
                 end 
             else
                 cLog("`4You must specify the Amount")
-                Ash("`4You must specify the Amount")
+                Omori
+                ("`4You must specify the Amount")
             end
         else
             cLog("`4Turn `2ON `e/dmode first")
@@ -3004,15 +3038,18 @@ add_quick_exit||
                     SendPacket(2, "action|dialog_return\ndialog_name|donate_item|\nx|"..boxx.."|\ny|"..boxy.."|\nitem|11550|\ndoncount|"..count.."|\noptNote|")
                 else
                     cLog("`4You dont have the Amount of `bBlack Gem Locks`4!")
-                    Ash("`4You dont have the Amount of `bBlack Gem Locks`4!")
+                    Omori
+                    ("`4You dont have the Amount of `bBlack Gem Locks`4!")
                 end 
             else
                 cLog("`4You must specify the Amount")
-                Ash("`4You must specify the Amount")
+                Omori
+                ("`4You must specify the Amount")
             end
         else
             cLog("`4Turn `2ON `e/dmode first")
-            Ash("`4Turn `2ON `e/dmode first")
+            Omori
+            ("`4Turn `2ON `e/dmode first")
         end
         return true
     elseif str:find("/td (%d+)") then
@@ -3024,11 +3061,13 @@ add_quick_exit||
                 SendPacket(2, "action|input\n|text|`0[ `cAsh `0] `9You've Put `4"..count.." `cDiamond Locks `9to the Trade`4!")
             else
                 cLog("`4You dont have the Amount of `cDiamond Locks`4!")
-                Ash("`4You dont have the Amount of `cDiamond Locks`4!")
+                Omori
+                ("`4You dont have the Amount of `cDiamond Locks`4!")
             end
         else
             cLog("`4You must specify the Amount")
-            Ash("`4You must specify the Amount")
+            Omori
+            ("`4You must specify the Amount")
         end
         return true
     elseif str:find("/tb (%d+)") then
@@ -3040,11 +3079,13 @@ add_quick_exit||
                 SendPacket(2, "action|input\n|text|`0[ `cAsh `0] `9You've Put `4"..count.." `eBlue Gem Locks `9to the Trade`4!")
             else
                 cLog("`4You dont have the Amount of `eBlue Gem Lock`4!")
-                Ash("`4You dont have the Amount of `eBlue Gem Lock`4!")
+                Omori
+                ("`4You dont have the Amount of `eBlue Gem Lock`4!")
             end
         else
             cLog("`4You must specify the Amount")
-            Ash("`4You must specify the Amount")
+            Omori
+            ("`4You must specify the Amount")
         end
         return true
     elseif str:find("/tbl (%d+)") then
@@ -3056,11 +3097,13 @@ add_quick_exit||
                 SendPacket(2, "action|input\n|text|`0[ `cAsh `0] `9You've Put `4"..count.." `bBlack Gem Locks `9to the Trade`4!")
             else
                 cLog("`4You dont have the Amount of `bBlack Gem Locks`4!")
-                Ash("`4You dont have the Amount of `bBlack Gem Locks`4!")
+                Omori
+                ("`4You dont have the Amount of `bBlack Gem Locks`4!")
             end
         else
             cLog("`4You must specify the Amount")
-            Ash("`4You must specify the Amount")
+            Omori
+            ("`4You must specify the Amount")
         end
         return true
     elseif cmd == ("/takeall") then
@@ -3100,7 +3143,8 @@ add_quick_exit||
         cty(242,1796,c)
         SendPacket(2, "action|dialog_return\ndialog_name|drop\nitem_drop|242|\nitem_count|"..count)
         cLog("`9Dropped `4"..count.."`9 World Lock")
-        Ash("`9Dropped `4"..count.." `9World Lock")
+        Omori
+        ("`9Dropped `4"..count.." `9World Lock")
         say("`9Dropped `4"..count.." `9World Lock")
         return true
     elseif str:find("/dd (%d+)") then
@@ -3110,7 +3154,8 @@ add_quick_exit||
         cty(1796,7188,c)
         SendPacket(2, "action|dialog_return\ndialog_name|drop\nitem_drop|1796|\nitem_count|"..count)
         cLog("`9Dropped `4"..count.." `cDiamond Lock")
-        Ash("`9Dropped `4"..count.." `cDiamond Lock")
+        Omori
+        ("`9Dropped `4"..count.." `cDiamond Lock")
         say("`9Dropped `4"..count.." `cDiamond Lock")
         return true
     elseif str:find("/bd (%d+)") then
@@ -3121,7 +3166,8 @@ add_quick_exit||
             cLog("`4You dont have the Amount of `eBlue Gem Lock`4!")
         end
         cLog("`9Dropped `4"..count.." `eBlue Gem Lock")
-        Ash("`9Dropped `4"..count.." `eBlue Gem Lock")
+        Omori
+        ("`9Dropped `4"..count.." `eBlue Gem Lock")
         say("`9Dropped `4"..count.." `eBlue Gem Lock")
         return true
     elseif str:find("/bdl (%d+)") then
@@ -3132,7 +3178,8 @@ add_quick_exit||
             cLog("`4You dont have the Amount of `bBlack Gem Locks`4!")
         end 
         cLog("`9Dropped `4"..count.." `bBlack Gem Lock")
-        Ash("`9Dropped `4"..count.." `bBlack Gem Lock")
+        Omori
+        ("`9Dropped `4"..count.." `bBlack Gem Lock")
         say("`9Dropped `4"..count.." `bBlack Gem Lock")
         return true
 
@@ -3145,19 +3192,22 @@ add_quick_exit||
     elseif cmd == ("/copy") then
         SCOPY = true
         cLog("`0WRENCH SIGN TO COPY TEXT")
-        Ash("`0WRENCH SIGN TO COPY TEXT")
+        Omori
+        ("`0WRENCH SIGN TO COPY TEXT")
         return true
     elseif cmd == ("/safe") then
         safesb = true
         cLog("`2Success `0Activated Fitur SAFE SB")
-        Ash("`2Success `0Activated Fitur SAFE SB")
+        Omori
+        ("`2Success `0Activated Fitur SAFE SB")
         return true
     elseif str:find("/1h") then
         JUMLAH_SB = JUMLAH_SB + 20
         ALLSB = JUMLAH_SB * 3
         BERESSB = PERKIRAANBERESSB(COUNT, MULAI_SB, JUMLAH_SB, delay)
         cLog("`2Success `0+ 1Hours Time SB")
-        Ash("`2Success `0+ 1Hours Time SB")
+        Omori
+        ("`2Success `0+ 1Hours Time SB")
         return true
     elseif cmd == ("/blue") then
         SendPacket(2,"action|dialog_return\ndialog_name|info_box\nbuttonClicked|make_bluegl")
@@ -3186,14 +3236,16 @@ add_quick_exit||
         ALLSB = JUMLAH_SB * 3
         BERESSB = PERKIRAANBERESSB(COUNT, MULAI_SB, JUMLAH_SB, delay)
         cLog("`2Success `0+ 2Hours Time SB")
-        Ash("`2Success `0+ 2Hours Time SB")
+        Omori
+        ("`2Success `0+ 2Hours Time SB")
         return true
     elseif str:find("/3h") then
         JUMLAH_SB = JUMLAH_SB + 60
         ALLSB = JUMLAH_SB * 3
         BERESSB = PERKIRAANBERESSB(COUNT, MULAI_SB, JUMLAH_SB, delay)
         cLog("`2Success `0+ 3Hours Time SB")
-        Ash("`2Success `0+ 3Hours Time SB")
+        Omori
+        ("`2Success `0+ 3Hours Time SB")
         return true
     elseif str:find("/count (%d+)") then
         SBT = str:match("/count (%d+)")
@@ -3201,7 +3253,8 @@ add_quick_exit||
         ALLSB = JUMLAH_SB * 3
         BERESSB = PERKIRAANBERESSB(COUNT, MULAI_SB, JUMLAH_SB, delay)
         cLog("`2Success `0Set "..SBT.." Count SB")
-        Ash("`2Success `0Set "..SBT.." Count SB")
+        Omori
+        ("`2Success `0Set "..SBT.." Count SB")
         return true
     elseif str:find("/count (%d+)") then
         SBC = str:match("/count (%d+)")
@@ -3209,7 +3262,8 @@ add_quick_exit||
         ALLSB = JUMLAH_SB * 3
         BERESSB = PERKIRAANBERESSB(COUNT, MULAI_SB, JUMLAH_SB, delay)
         cLog("`2Success `0Set "..SBC.." Count SB")
-        Ash("`2Success `0Set "..SBC.." Count SB")
+        Omori
+        ("`2Success `0Set "..SBC.." Count SB")
         return true
     elseif cmd == ("/ads") then
         if not turnads then
@@ -3219,12 +3273,14 @@ add_quick_exit||
             BB = math.random(1,9)
             SendPacket(2, "action|input\ntext|/nick "..NAMESB.."`"..AA.."[`"..BB..""..WORLD_SB.."`"..AA.."]")
             cLog("`2Succeed `0Set Nick "..NAMESB.."`"..AA.."[`"..BB..""..WORLD_SB.."`"..AA.."]")
-            Ash("`2Succeed `0Set Nick "..NAMESB.."`"..AA.."[`"..BB..""..WORLD_SB.."`"..AA.."]")
+            Omori
+            ("`2Succeed `0Set Nick "..NAMESB.."`"..AA.."[`"..BB..""..WORLD_SB.."`"..AA.."]")
         else
             turnads = false
             SendPacket(2, "action|input\ntext|/nick")
             cLog("`2Succeed `4Reset `bNick`0, `9Back Original Nick")
-            Ash("`2Succeed `4Reset `bNick`0, `9Back Original Nick")
+            Omori
+            ("`2Succeed `4Reset `bNick`0, `9Back Original Nick")
         end
         return true
     elseif str:find("buttonClicked|commandftr") then
@@ -3572,22 +3628,26 @@ add_quick_exit||
         if not chatlogs then
             chatlogs = true
             cLog("`eWorld Chat `bLogs `9is now `2Enabled`0, `4WARNING! MIGHT CAUSED A LAG`4!!")
-            Ash("`eWorld Chat `bLogs `9is now `2Enabled`0, `4WARNING! MIGHT CAUSED A LAG`4!!")
+            Omori
+            ("`eWorld Chat `bLogs `9is now `2Enabled`0, `4WARNING! MIGHT CAUSED A LAG`4!!")
         else
             chatlogs = false
             cLog("`eWorld Chat `bLogs `9is now `4Disabled`0.")
-            Ash("`eWorld Chat `bLogs `9is now `4Disabled`0.")
+            Omori
+            ("`eWorld Chat `bLogs `9is now `4Disabled`0.")
         end
         return true
     elseif cmd == ("/turntrade") or str:find("buttonClicked|enabletrade") then
         if not tradelogs then
             tradelogs = true
             cLog("`bTrade Logs `9is now `2Enabled`0, `4WARNING! MIGHT CAUSED A LAG`4!!")
-            Ash("`bTrade Logs `9is now `2Enabled`0, `4WARNING! MIGHT CAUSED A LAG`4!!")
+            Omori
+            ("`bTrade Logs `9is now `2Enabled`0, `4WARNING! MIGHT CAUSED A LAG`4!!")
         else
             tradelogs = false
             cLog("`bTrade Logs `9is now `4Disabled`0.")
-            Ash("`bTrade Logs `9is now `4Disabled`0.")
+            Omori
+            ("`bTrade Logs `9is now `4Disabled`0.")
         end
         return true
     elseif cmd == ("/buychamp") then
@@ -3642,29 +3702,34 @@ add_quick_exit||
             LONELY = true
             SendPacket(2, "action|dialog_return\ndialog_name|cheats\ncheck_lonely|1\ncheck_Antibounce|1")
             cLog("`2Success `0hide player")
-            Ash("`2Success `0hide player")
+            Omori
+            ("`2Success `0hide player")
         else
             LONELY = false
             SendPacket(2, "action|dialog_return\ndialog_name|cheats\ncheck_lonely|0\ncheck_Antibounce|1")
             cLog("`2Success `0unhide player")
-            Ash("`2Success `0unhide player")
+            Omori
+            ("`2Success `0unhide player")
             return true
         end
     elseif str:find("/wdone (.+)") then
         DONE_WORLD = str:match("/wdone (.+)")
         WDON = true
         cLog("`9Done World SB Has Been Set Into `w: "..DONE_WORLD)
-        Ash("`9Done World SB Has Been Set Into `w: "..DONE_WORLD)
+        Omori
+        ("`9Done World SB Has Been Set Into `w: "..DONE_WORLD)
         return true
     elseif str:find("/start") then
         STARTSB = true
         cLog("`2STARTING `0SUPERBROADCAST")
-        Ash("`2STARTING `0SUPERBROADCAST")
+        Omori
+        ("`2STARTING `0SUPERBROADCAST")
         return true
     elseif cmd == ("/stop") then
         STARTSB = false
         cLog("`4STOPING `0SUPERBROADCAST")
-        Ash("`4STOPING `0SUPERBROADCAST")
+        Omori
+        ("`4STOPING `0SUPERBROADCAST")
         return true
     elseif str:find("/lineall (.+)") then
         line1 = str:match("/lineall (.+)")
@@ -3672,7 +3737,8 @@ add_quick_exit||
         line3 = str:match("/lineall (.+)")
         gassdb = true
         cLog("`4All `2SDB `9Line `9Set to `0= "..line1)
-        Ash("`4All `2SDB `9Line `9Set to `0= "..line1)
+        Omori
+        ("`4All `2SDB `9Line `9Set to `0= "..line1)
     elseif str:find("/sdbtime") then
         count = str:match("/sdbtime (%d+)")
         if tonumber(count) then
@@ -3682,7 +3748,8 @@ add_quick_exit||
             totaldelay = 5 + timercount
             cLog("`2SDB `9Timer Set To `#"..timercount.." `bMinutes`0.")
         else
-            Ash("`9Delay Set to Normal, `#/sdbtime `0(`4amount`0) `9to Set Extra Delay Again`0.")
+            Omori
+            ("`9Delay Set to Normal, `#/sdbtime `0(`4amount`0) `9to Set Extra Delay Again`0.")
             totaldelay = 5
             timercount = 0
             cLog("`9Delay Set to Normal, `#/sdbtime `0(`4amount`0) `9to Set Extra Delay Again`0.")
@@ -3705,11 +3772,13 @@ add_quick_exit||
                 end
             else
                 cLog("`9Please `4Set `2SDB `9Line 1`0,`92`0,`93 with `#/line1`0,`#/line2`0,`#/line3`0.")
-                Ash("`9Please `4Set `2SDB `9Line 1`0,`92`0,`93 with `#/line1`0,`#/line2`0,`#/line3`0.")
+                Omori
+                ("`9Please `4Set `2SDB `9Line 1`0,`92`0,`93 with `#/line1`0,`#/line2`0,`#/line3`0.")
             end
         else
             cLog("`4Please Set an Amount of How Much `eSDB `4To Start!")
-            Ash("`4Please Set an Amount of How Much `eSDB `4To Start!")
+            Omori
+            ("`4Please Set an Amount of How Much `eSDB `4To Start!")
         end
     elseif cmd == ("/f") then
         SendPacket(2, "action|input\n|text|/vinvis")
@@ -3771,16 +3840,19 @@ add_quick_exit||
             if player.netid == tonumber(id) then
                 if pull == true then
                     SendPacket(2,"action|dialog_return\ndialog_name|popup\nnetID|"..id.."|\nbuttonClicked|pull")
-                    Ash("`9Pulled `9"..player.name)
-                    SendPacket(2, "action|input\n|text|`0[ `cAsh `0] `9GIlang anjing!! "..player.name.."")
+                    Omori
+                    ("`9Pulled `9"..player.name)
+                    SendPacket(2, "action|input\n|text|`0[ `cAsh `0] `9Gass?? "..player.name.."")
                     return true
                 elseif kick == true then
                     SendPacket(2,"action|dialog_return\ndialog_name|popup\nnetID|"..id.."|\nbuttonClicked|kick")
-                    Ash("`9Kicked `9"..player.name)
+                    Omori
+                    ("`9Kicked `9"..player.name)
                     return true
                 elseif ban == true then
                     SendPacket(2,"action|dialog_return\ndialog_name|popup\nnetID|"..id.."|\nbuttonClicked|world_ban")
-                    Ash("`4World Banned `9"..player.name)
+                    Omori
+                    ("`4World Banned `9"..player.name)
                     return true
                 end
             end
@@ -4161,7 +4233,8 @@ while true do
         Sleep(1000)
         for ikan = 1, JUMLAH_SB do
             PTIME = os.time() - MULAI_SB
-            SendPacket(2, "action|input\ntext|/sb "..TEXT_SB.." `c#Ash")
+            SendPacket(2, "action|input\ntext|/sb "..TEXT_SB.." `c#Omori
+            ")
             COUNT = COUNT + 1
             COUNTS = COUNTS + 3
             SISA_SB = JUMLAH_SB - COUNT
@@ -4212,7 +4285,8 @@ while true do
             Sleep(2500)
             MakeRequest(WEBHOOK_SB,"POST",{["Content-Type"] = "application/json"}, [[
             {
-            "username": "Ash SB",
+            "username": "Omori
+             SB",
             "avatar_url": "https://cdn.discordapp.com/attachments/1278340790921199639/1314051975339442246/IMG_3299.jpg?ex=6753af44&is=67525dc4&hm=74318919e4337213fbbf2abb01b498a5522cadf84416c39b717f1bd20a84bebb&",
             "embeds": [
             {
@@ -4306,21 +4380,28 @@ while true do
 
     if startsdb then
         if not settimer then
-            Ash("`9You can set `eSDB `9Delay with `#/sdbtime `0(`4delay minutes`0)")
+            Omori
+            ("`9You can set `eSDB `9Delay with `#/sdbtime `0(`4delay minutes`0)")
         else
-            Ash("`9Starting `#"..sdbamount.." `2SDB `9with total Delay of `#"..totaldelay.." `bMinutes`0.")
+            Omori
+            ("`9Starting `#"..sdbamount.." `2SDB `9with total Delay of `#"..totaldelay.." `bMinutes`0.")
         end
         Sleep(2000)
-        Ash("`eSDBing `9with Text `0:")
+        Omori
+        ("`eSDBing `9with Text `0:")
         Sleep(2000)
-        Ash("`9Line `#1 `0: "..line1.."`0.")
+        Omori
+        ("`9Line `#1 `0: "..line1.."`0.")
         Sleep(2000)
-        Ash("`9Line `e2 `0: "..line2.."`0.")
+        Omori
+        ("`9Line `e2 `0: "..line2.."`0.")
         Sleep(2000)
-        Ash("`9Line `c3 `0: "..line3.."`0.")
+        Omori
+        ("`9Line `c3 `0: "..line3.."`0.")
         Sleep(2000)
         for i = 1, sdbamount, 1 do
-            Ash("`9Starting SDBing..")
+            Omori
+            ("`9Starting SDBing..")
             Sleep(2000)
             SendPacket(2, "action|dialog_return\ndialog_name|megaphone\nline|"..line1.."\nline2|"..line2.."\nline3|"..line3.."")
             sdbcount = sdbcount + 1
@@ -4332,13 +4413,15 @@ while true do
                 Sleep(144000)
                 SendPacket(2, "action|input\n|text|`b[`cAsh `2SDB`b] (megaphone)`bSuper Duper Broadcast(megaphone) `0: `#3 `bMinutes `9Before Sending `2SDB `9Again`0!")
                 LogToConsole("`#3 `bMinutes `9Before Sending `2SDB `9Again`0!")
-                Ash("`#3 `bMinutes `9Before Sending `2SDB `9Again`0!")
+                Omori
+                ("`#3 `bMinutes `9Before Sending `2SDB `9Again`0!")
                 Sleep(150000)
             else
                 Sleep(294000)
                 SendPacket(2, "action|input\n|text|`b[`cAsh `2SDB`b] (megaphone)`bSuper Duper Broadcast(megaphone) `0: `#"..timercount.." `bMinutes `9Before Sending `2SDB `9Again`0!")
                 LogToConsole("`#"..timercount.." `bMinutes `9Before Sending `2SDB `9Again`0!")
-                Ash("`#"..timercount.." `bMinutes `9Before Sending `2SDB `9Again`0!")
+                Omori
+                ("`#"..timercount.." `bMinutes `9Before Sending `2SDB `9Again`0!")
                 Sleep(sdbtimer)
             end
             Sleep(5000)
